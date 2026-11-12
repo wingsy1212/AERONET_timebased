@@ -1,0 +1,14 @@
+# SLURM scheduled job: 02:00 on the 1st of every month (scrontab file).
+# On a machine with several SLURM clusters, SLURM_CONF selects the cluster, e.g. on UMBC chip:
+#   SLURM_CONF=/cm/shared/apps/slurm/var/etc/chip-cpu/slurm.conf scrontab aeronet_update.scrontab
+#   SLURM_CONF=... scrontab -l      (show)        SLURM_CONF=... scrontab -r      (remove)
+# #SCRON lines take the place of the #SBATCH lines (which scrontab ignores).
+#SCRON --job-name=aeronet_update
+#SCRON --account=pi_zzbatmos
+#SCRON --partition=2021
+#SCRON --qos=medium
+#SCRON --cpus-per-task=16
+#SCRON --mem=64G
+#SCRON --time=20:00:00
+#SCRON --output=/umbc/rs/pi_zzbatmos/users/yshi2/Collocation_C_code/collocation/jobs/slurm-aeronet_update-%j.out
+0 2 1 * * /bin/bash /umbc/rs/pi_zzbatmos/users/yshi2/Collocation_C_code/aeronet_timebased/examples/chip_slurm/aeronet_update.slurm

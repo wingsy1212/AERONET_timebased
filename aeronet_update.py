@@ -135,8 +135,12 @@ def main():
     runs = run_dirs(p['updates'])
     common = ['--archive', p['archive'], '--site-ids', current, '--staging', p['staging'],
               '--out', p['out'], '--start', a.start, '--end', a.end, '--workers', a.workers, *sites]
-    if a.full_rebuild or not os.path.exists(state):
-        log('full build')
+    # an incremental build re-assembles each changed day from ALL sites' staging files, so without
+    # staging (e.g. daily files copied to a new server without it) it would drop the other sites
+    no_staging = not os.path.isdir(p['staging']) or not any(
+        d.isdigit() for d in os.listdir(p['staging']))
+    if a.full_rebuild or not os.path.exists(state) or no_staging:
+        log('full build' + (' (no staging files yet)' if no_staging and os.path.exists(state) else ''))
         run('make_timebased.py', *common)
         built = set(runs)
     else:

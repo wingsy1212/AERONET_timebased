@@ -1,0 +1,5 @@
+# triton: scrontab is disabled, so the login-node user crontab submits the SLURM job.
+# Install:  (crontab -l 2>/dev/null; grep -v '^#' aeronet_update.cron) | crontab -
+# Show: crontab -l          Remove: crontab -e (delete the line)
+# 02:00 on the 1st of every month (the same time as chip's own, independent, update).
+0 2 1 * * /usr/bin/sbatch /accounts/yshi1/git/AERONET_timebased/examples/triton_slurm/aeronet_update.slurm >> /mnt/mfs/yshi1/AERONET/logs/cron_submit.log 2>&1
